@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Sınav Analizi — soru ve kazanım raporu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="yazdirma-yok">
+  <h1>Sınav Analizi</h1>
+  <p>Notları Excel'den yapıştırın; soru ve kazanım analizi raporu yazdırmaya hazır çıksın.
+  Üyelik yok, öğrenci bilgileri bilgisayarınızdan çıkmaz.</p>
+  <p><button type="button" id="ornek">Örnekle dene</button></p>
+</header>
+<main>
+  <section class="yazdirma-yok">
+    <h2>1. Sınav</h2>
+    <div class="satir">
+      <label>Okul <input id="okul"></label>
+      <label>Ders <input id="ders"></label>
+      <label>Sınıf / şube <input id="sinif" size="8"></label>
+      <label>Sınav <input id="sinav" placeholder="1. dönem 1. yazılı"></label>
+      <label>Öğretmen <input id="ogretmen"></label>
+      <label>Tarih <input id="tarih" type="date"></label>
+    </div>
+    <h2>2. Sorular</h2>
+    <p><label>Soru sayısı <input id="adet" type="number" min="1" max="50" value="10"></label></p>
+    <p class="not">Her sorunun puanını ve kazanımını yazın. Aynı kazanımı yazdığınız sorular birlikte değerlendirilir. Kazanım boş kalabilir.</p>
+    <div id="sorular"></div>
+    <h2>3. Notlar</h2>
+    <p class="not">Excel'de <b>okul no, ad soyad ve soru puanları</b> sütunlarını seçip kopyalayın ve buraya yapıştırın. Sınava girmeyen için puan sütunlarına G yazın ya da boş bırakın.</p>
+    <textarea id="tablo" rows="10" spellcheck="false" aria-label="Notlar tablosu"></textarea>
+    <p><button type="button" id="hesapla" class="ana">Analiz et</button> <button type="button" id="temizle">Hepsini sil</button></p>
+  </section>
+  <p id="hata" role="alert" hidden></p>
+  <section id="rapor" hidden></section>
+</main>
+<footer class="yazdirma-yok"><p><a href="https://github.com/z00mggwp/sinav-analizi">Kaynak kodu (MIT)</a></p></footer>
+<script src="src/zip.js"></script>
+<script src="src/xlsx.js"></script>
+<script src="src/analiz.js"></script>
+<script src="src/arayuz.js"></script>
+</body>
+</html>
