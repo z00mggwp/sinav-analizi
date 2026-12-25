@@ -20,6 +20,8 @@ Kurulum, üyelik ve sunucu yok: öğrenci bilgileri bilgisayarınızdan çıkmaz
 
 Kazanımları tek tek yazmak yerine "Kazanımları toplu yapıştır" bölümüne satır satır yapıştırabilirsiniz.
 
+Test sınavlarında cevap kâğıtlarını telefonla okutup puanları buraya aktarmak için: [Optik Oku](https://github.com/z00mggwp/optik-oku).
+
 Excel'de şu sütunları seçip kopyalayın: **okul no, ad soyad, 1. soru, 2. soru, …**
 Toplam sütununu seçmeyin. Sınava girmeyen için puanları `G` yazın ya da boş bırakın.
 Soruların toplam puanı 100 değilse notlar 100 üzerinden hesaplanır. Bir satırda hata varsa rapor
