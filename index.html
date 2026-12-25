@@ -28,6 +28,12 @@
     <h2>2. Sorular</h2>
     <p><label>Soru sayısı <input id="adet" type="number" min="1" max="50" value="10"></label></p>
     <p class="not">Her sorunun puanını ve kazanımını yazın. Aynı kazanımı yazdığınız sorular birlikte değerlendirilir. Kazanım boş kalabilir.</p>
+    <details>
+      <summary>Kazanımları toplu yapıştır</summary>
+      <p class="not">Her satıra bir sorunun kazanımını, soru sırasıyla yazın ya da yapıştırın. Satır sayısı soru sayısını aşarsa soru eklenir.</p>
+      <textarea id="toplu" rows="6" aria-label="Kazanım listesi"></textarea>
+      <p><button type="button" id="dagit-kazanim">Sorulara yerleştir</button></p>
+    </details>
     <div id="sorular"></div>
     <h2>3. Notlar</h2>
     <p class="not">Excel'de <b>okul no, ad soyad ve soru puanları</b> sütunlarını seçip kopyalayın ve buraya yapıştırın. Sınava girmeyen için puan sütunlarına G yazın ya da boş bırakın.</p>

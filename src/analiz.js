@@ -136,7 +136,14 @@
     };
   }
 
-  const api = { tabloOku, analiz, DERECELER };
+  /* Her satır bir kazanım. Baştaki sıra numarası ("1." ya da "1)") atılır; "M.6.1" gibi kodlar kalır. */
+  const kazanimListesi = (metin) => {
+    const satirlar = String(metin).split(/\r?\n/).map((x) => x.replace(/^\s*\d{1,2}\s*[.)\-]\s+/, '').replace(/\s+/g, ' ').trim());
+    while (satirlar.length && !satirlar[satirlar.length - 1]) satirlar.pop();
+    return satirlar;
+  };
+
+  const api = { tabloOku, analiz, kazanimListesi, DERECELER };
   if (typeof module !== 'undefined') module.exports = api;
   else (root.SA = root.SA || {}).analiz = api;
 })(this);

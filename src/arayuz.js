@@ -128,6 +128,19 @@
     kaydet();
     eskit();
   });
+  $('dagit-kazanim').addEventListener('click', () => {
+    const liste = A.kazanimListesi($('toplu').value);
+    if (!liste.length) return;
+    if (liste.length > 50) return hata('En çok 50 soru olabilir; listede daha fazla satır var.');
+    hata('');
+    // Soru sayısı artarsa puanlar yeniden eşit dağıtılır; artmazsa elle verilen puanlar kalır.
+    if (liste.length > sorular.length) sorular = esitPuan(liste.length).map((s, i) => ({ ...s, kazanim: sorular[i]?.kazanim || '' }));
+    liste.forEach((k, i) => { sorular[i].kazanim = k; });
+    $('adet').value = sorular.length;
+    sorulariCiz();
+    kaydet();
+    eskit();
+  });
   for (const a of ALANLAR) $(a).addEventListener('input', () => { kaydet(); eskit(); });
   $('hesapla').addEventListener('click', hesapla);
   $('temizle').addEventListener('click', () => {
